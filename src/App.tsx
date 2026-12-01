@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { Routes, Route } from 'react-router-dom';
 import { AppProvider } from './context/AppContext';
 import { Navigation } from './components/Navigation';
@@ -9,6 +10,10 @@ import { CaseStudy } from './components/CaseStudy';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 import { useSEO } from './hooks/useSEO';
+import { Cursor } from './components/fx/Cursor';
+import { Preloader } from './components/fx/Preloader';
+import { ScrollProgress } from './components/fx/ScrollProgress';
+import { startSmoothScroll } from './components/fx/smoothScroll';
 
 import EcommerceRevenuePage from './pages/EcommerceRevenuePage';
 import CustomerRFMPage from './pages/CustomerRFMPage';
@@ -31,15 +36,23 @@ function Home() {
     'Data & Analytics Expert specializing in Power BI, Tableau & Python dashboards for startups. Turning data into actionable decisions. Available for freelance.',
     '/'
   );
+  const [ready, setReady] = useState(false);
+  useEffect(() => startSmoothScroll(), []);
+
   return (
-    <div className="min-h-screen bg-white dark:bg-gray-900 transition-colors">
+    <div className="grain min-h-screen bg-paper text-ink transition-colors duration-500 dark:bg-ink dark:text-paper">
+      <Preloader onDone={() => setReady(true)} />
+      <Cursor />
+      <ScrollProgress />
       <Navigation />
-      <Hero />
-      <About />
-      <Skills />
-      <Projects />
-      <CaseStudy />
-      <Contact />
+      <main>
+        <Hero ready={ready} />
+        <About />
+        <Skills />
+        <Projects />
+        <CaseStudy />
+        <Contact />
+      </main>
       <Footer />
     </div>
   );

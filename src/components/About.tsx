@@ -1,69 +1,74 @@
-import { TrendingUp, Database, BarChart3, Lightbulb } from 'lucide-react';
+import { TrendingUp, Database, BarChart3, Lightbulb, ArrowUpRight } from 'lucide-react';
+import { motion } from 'motion/react';
 import { useApp } from '../context/AppContext';
+import { Reveal, ScrollText } from './fx/Reveal';
+import { SectionLabel } from './SectionLabel';
+
+const strengths = [
+  { icon: BarChart3, titleKey: 'about.strength1.title', descKey: 'about.strength1.desc' },
+  { icon: Database, titleKey: 'about.strength2.title', descKey: 'about.strength2.desc' },
+  { icon: TrendingUp, titleKey: 'about.strength3.title', descKey: 'about.strength3.desc' },
+  { icon: Lightbulb, titleKey: 'about.strength4.title', descKey: 'about.strength4.desc' },
+];
 
 export function About() {
   const { t } = useApp();
-  
-  const strengths = [
-    {
-      icon: <BarChart3 className="w-6 h-6" />,
-      titleKey: 'about.strength1.title',
-      descKey: 'about.strength1.desc'
-    },
-    {
-      icon: <Database className="w-6 h-6" />,
-      titleKey: 'about.strength2.title',
-      descKey: 'about.strength2.desc'
-    },
-    {
-      icon: <TrendingUp className="w-6 h-6" />,
-      titleKey: 'about.strength3.title',
-      descKey: 'about.strength3.desc'
-    },
-    {
-      icon: <Lightbulb className="w-6 h-6" />,
-      titleKey: 'about.strength4.title',
-      descKey: 'about.strength4.desc'
-    }
-  ];
 
   return (
-    <section className="py-24 px-6 bg-white dark:bg-gray-900" id="about">
-      <div className="max-w-6xl mx-auto">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4">
-            {t('about.title')}
-          </h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-pink-400 to-purple-400 dark:from-pink-500 dark:to-purple-500 mx-auto rounded-full"></div>
+    <section id="about" className="sheet relative mx-2 rounded-[2rem] px-5 py-28 md:mx-4 md:rounded-[3rem] md:px-10 md:py-40">
+      <div className="mx-auto max-w-[1400px]">
+        <SectionLabel sheet index="01">{t('about.title')}</SectionLabel>
+
+        <ScrollText
+          text={t('about.intro1')}
+          className="max-w-6xl text-3xl font-light leading-[1.15] tracking-tight md:text-5xl lg:text-6xl"
+        />
+
+        <div className="mt-16 grid gap-10 md:mt-24 md:grid-cols-[1fr_2fr]">
+          <Reveal className="font-mono text-xs uppercase tracking-[0.2em] text-ink/50">
+            {'// approach'}
+          </Reveal>
+          <Reveal delay={0.1}>
+            <p className="max-w-2xl text-lg leading-relaxed text-ink/70 md:text-xl">
+              {t('about.intro2')}
+            </p>
+          </Reveal>
         </div>
 
-        <div className="mb-12">
-          <p className="text-lg text-gray-700 dark:text-gray-300 leading-relaxed max-w-4xl mx-auto text-center mb-6">
-            {t('about.intro1')}
-          </p>
-          <p className="text-lg text-gray-700 dark:text-gray-300 leading-relaxed max-w-4xl mx-auto text-center">
-            {t('about.intro2')}
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {strengths.map((strength, index) => (
-            <div 
-              key={index}
-              className="p-6 bg-gradient-to-br from-pink-50 to-purple-50 dark:from-pink-900/20 dark:to-purple-900/20 rounded-2xl border border-pink-100 dark:border-pink-800/30 hover:shadow-xl hover:scale-105 transition-all"
-            >
-              <div className="w-12 h-12 bg-white dark:bg-gray-800 rounded-xl flex items-center justify-center text-pink-600 dark:text-pink-400 mb-4 shadow-md">
-                {strength.icon}
-              </div>
-              <h3 className="font-semibold text-gray-900 dark:text-white mb-2">
-                {t(strength.titleKey)}
-              </h3>
-              <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
-                {t(strength.descKey)}
-              </p>
-            </div>
-          ))}
-        </div>
+        {/* Strengths — interactive index rows */}
+        <ul className="mt-20 border-t border-ink/15 md:mt-28">
+          {strengths.map((s, i) => {
+            const Icon = s.icon;
+            return (
+              <motion.li
+                key={s.titleKey}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-5% 0px' }}
+                transition={{ duration: 0.8, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                className="group relative overflow-hidden border-b border-ink/15"
+              >
+                {/* fill sweep */}
+                <span className="absolute inset-0 origin-bottom scale-y-0 bg-signal transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-y-100" />
+                <div className="relative grid grid-cols-[auto_1fr_auto] items-center gap-5 py-7 transition-colors duration-500 group-hover:text-ink md:gap-10 md:py-9">
+                  <span className="font-mono text-xs text-ink/40 group-hover:text-ink">0{i + 1}</span>
+                  <div className="md:grid md:grid-cols-2 md:items-center md:gap-10">
+                    <h3 className="text-2xl font-medium tracking-tight transition-transform duration-500 group-hover:translate-x-3 md:text-4xl">
+                      {t(s.titleKey)}
+                    </h3>
+                    <p className="mt-2 text-sm text-ink/60 group-hover:text-ink/80 md:mt-0 md:text-base">
+                      {t(s.descKey)}
+                    </p>
+                  </div>
+                  <span className="flex h-11 w-11 items-center justify-center rounded-full border border-current/20 transition-all duration-500 group-hover:rotate-45 group-hover:border-ink group-hover:bg-ink group-hover:text-signal">
+                    <Icon className="h-4 w-4 group-hover:hidden" />
+                    <ArrowUpRight className="hidden h-4 w-4 group-hover:block" />
+                  </span>
+                </div>
+              </motion.li>
+            );
+          })}
+        </ul>
       </div>
     </section>
   );

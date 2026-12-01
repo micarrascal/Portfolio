@@ -1,74 +1,91 @@
 import { BarChart4, Database, TrendingUp, PieChart } from 'lucide-react';
+import { motion } from 'motion/react';
 import { useApp } from '../context/AppContext';
+import { Marquee } from './fx/Marquee';
+import { spotlight } from './fx/Spotlight';
+import { SectionLabel } from './SectionLabel';
+
+const skillCategories = [
+  { icon: BarChart4, titleKey: 'skills.bi.title', skills: ['Power BI', 'Tableau', 'Looker', 'Sigma', 'Metabase'] },
+  { icon: Database, titleKey: 'skills.data.title', skills: ['SQL', 'Python', 'Snowflake', 'BigQuery', 'dbt'] },
+  { icon: TrendingUp, titleKey: 'skills.analytics.title', skills: ['KPIs & Metrics', 'Forecasting', 'Segmentation', 'A/B Testing'] },
+  { icon: PieChart, titleKey: 'skills.ux.title', skills: ['Dashboard Design', 'Data Storytelling', 'Interactive Reports', 'Executive Summaries'] },
+];
+
+const rowA = ['Power BI', 'SQL', 'Python', 'Tableau', 'dbt', 'BigQuery', 'Looker'];
+const rowB = ['Snowflake', 'Forecasting', 'Storytelling', 'Metabase', 'A/B Testing', 'Sigma', 'KPIs'];
+
+function Row({ items, outlineEvery }: { items: string[]; outlineEvery: number }) {
+  return (
+    <>
+      {items.map((s, i) => (
+        <span key={s} className="flex items-center">
+          <span className={`px-6 text-6xl font-semibold tracking-tighter md:px-10 md:text-[8.5rem] md:leading-[1] ${i % outlineEvery === 1 ? 'text-outline font-serif italic font-normal' : ''}`}>
+            {s}
+          </span>
+          <span className="text-3xl text-signal md:text-6xl">✦</span>
+        </span>
+      ))}
+    </>
+  );
+}
 
 export function Skills() {
   const { t } = useApp();
-  
-  const skillCategories = [
-    {
-      icon: <BarChart4 className="w-6 h-6" />,
-      titleKey: 'skills.bi.title',
-      color: "from-pink-500 to-rose-500",
-      skills: ["Power BI", "Tableau", "Looker", "Sigma", "Metabase"]
-    },
-    {
-      icon: <Database className="w-6 h-6" />,
-      titleKey: 'skills.data.title',
-      color: "from-purple-500 to-pink-500",
-      skills: ["SQL", "Python", "Snowflake", "BigQuery", "dbt"]
-    },
-    {
-      icon: <TrendingUp className="w-6 h-6" />,
-      titleKey: 'skills.analytics.title',
-      color: "from-rose-500 to-purple-500",
-      skills: ["KPIs & Metrics", "Forecasting", "Segmentation", "A/B Testing"]
-    },
-    {
-      icon: <PieChart className="w-6 h-6" />,
-      titleKey: 'skills.ux.title',
-      color: "from-pink-600 to-purple-600",
-      skills: ["Dashboard Design", "Data Storytelling", "Interactive Reports", "Executive Summaries"]
-    }
-  ];
 
   return (
-    <section className="py-24 px-6 bg-gradient-to-br from-gray-50 via-pink-50/30 to-purple-50/20 dark:from-gray-800 dark:via-gray-800 dark:to-gray-900">
-      <div className="max-w-6xl mx-auto">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4">
-            {t('skills.title')}
-          </h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-pink-400 to-purple-400 dark:from-pink-500 dark:to-purple-500 mx-auto rounded-full"></div>
-        </div>
+    <section className="relative overflow-hidden bg-paper py-28 text-ink dark:bg-ink dark:text-paper md:py-40">
+      <div className="mx-auto max-w-[1480px] px-5 md:px-10">
+        <SectionLabel index="02">{t('skills.title')}</SectionLabel>
+      </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {skillCategories.map((category, index) => (
-            <div 
-              key={index}
-              className="bg-white dark:bg-gray-900 rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all border border-gray-100 dark:border-gray-800"
-            >
-              <div className="flex items-center gap-4 mb-6">
-                <div className={`w-14 h-14 bg-gradient-to-br ${category.color} rounded-xl flex items-center justify-center text-white shadow-md`}>
-                  {category.icon}
-                </div>
-                <h3 className="text-2xl font-bold text-gray-900 dark:text-white">
-                  {t(category.titleKey)}
-                </h3>
-              </div>
-              
-              <div className="flex flex-wrap gap-2">
-                {category.skills.map((skill, skillIndex) => (
-                  <span 
-                    key={skillIndex}
-                    className="px-4 py-2 bg-gradient-to-r from-pink-100 to-purple-100 dark:from-pink-900/30 dark:to-purple-900/30 text-gray-700 dark:text-gray-300 rounded-lg text-sm font-medium hover:shadow-md transition-all"
-                  >
-                    {skill}
-                  </span>
-                ))}
-              </div>
-            </div>
-          ))}
+      {/* Scroll-velocity marquees */}
+      <div className="relative py-10 md:py-16">
+        <div className="-rotate-2">
+          <Marquee baseVelocity={-1.6}><Row items={rowA} outlineEvery={2} /></Marquee>
         </div>
+        {/* White tape crossing the first row */}
+        <div className="relative z-10 -mx-4 mt-2 rotate-[2.5deg] bg-white py-2 text-ink shadow-[0_20px_60px_-20px_rgba(0,0,0,0.5)] md:mt-4 md:py-3">
+          <Marquee baseVelocity={1.6}><Row items={rowB} outlineEvery={2} /></Marquee>
+        </div>
+      </div>
+
+      {/* Bento */}
+      <div className="mx-auto mt-20 grid max-w-[1480px] grid-cols-1 gap-3 px-5 md:mt-28 md:grid-cols-2 md:px-10 lg:grid-cols-4">
+        {skillCategories.map((c, i) => {
+          const Icon = c.icon;
+          return (
+            <motion.div
+              key={c.titleKey}
+              onPointerMove={spotlight}
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-10% 0px' }}
+              transition={{ duration: 0.8, delay: i * 0.1, ease: [0.22, 1, 0.36, 1] }}
+              className="spotlight group flex min-h-[300px] flex-col justify-between overflow-hidden rounded-3xl border border-ink/10 bg-paper-2/60 p-7 dark:border-paper/10 dark:bg-ink-2"
+            >
+              <div className="flex items-start justify-between">
+                <span className="font-mono text-xs text-ink/40 dark:text-paper/40">0{i + 1}/04</span>
+                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-ink text-signal transition-transform duration-500 group-hover:rotate-[-12deg] group-hover:scale-110 dark:bg-paper/5">
+                  <Icon className="h-5 w-5" />
+                </span>
+              </div>
+              <div>
+                <h3 className="mb-5 text-2xl font-medium tracking-tight">{t(c.titleKey)}</h3>
+                <div className="flex flex-wrap gap-1.5">
+                  {c.skills.map((s) => (
+                    <span
+                      key={s}
+                      className="rounded-full border border-ink/15 px-3 py-1 text-xs font-medium transition-colors hover:border-signal hover:bg-signal hover:text-ink dark:border-paper/15"
+                    >
+                      {s}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </motion.div>
+          );
+        })}
       </div>
     </section>
   );

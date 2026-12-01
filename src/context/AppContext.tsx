@@ -229,7 +229,7 @@ const translations: Record<Language, Record<string, string>> = {
 };
 
 export function AppProvider({ children }: { children: ReactNode }) {
-  const [theme, setTheme] = useState<Theme>('light');
+  const [theme, setTheme] = useState<Theme>('dark');
   const [language, setLanguage] = useState<Language>('en');
 
   useEffect(() => {
